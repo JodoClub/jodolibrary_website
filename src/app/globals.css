@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jodo-primary: #0f4dd2;
+  --color-jodo-primary-dark: #0a3eb2;
+  --color-jodo-primary-light: #eef3ff;
+  --color-jodo-secondary: #26b891;
+  --color-jodo-secondary-dark: #1e9c7a;
+  --color-jodo-secondary-light: #ecf9f5;
+  --color-jodo-dark: #090d16;
+  --color-jodo-surface: #f8fafc;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --jodo-primary: #0f4dd2;
+  --jodo-primary-dark: #0a3eb2;
+  --jodo-secondary: #26b891;
+  --jodo-dark: #090d16;
+  --jodo-bg: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--jodo-bg);
+  color: #0f172a;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--jodo-primary);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(15, 77, 210, 0.3);
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Consistent high-contrast focus ring (WCAG 2.4.7) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--jodo-primary);
+  outline-offset: 2px;
+}
+
+/* Responsive hero fluid headline */
+.hero-title {
+  font-size: clamp(2.15rem, 1.35rem + 3vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Non-intrusive form validation styling after user interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #e11d48;
+}
+
+/* Popover polyfill compatibility & transition */
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  [aria-current="page"] {
+    border: 2px solid Highlight;
+  }
+}
