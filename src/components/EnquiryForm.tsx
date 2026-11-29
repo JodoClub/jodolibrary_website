@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { CheckCircle2, Send, AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 
 type FormValues = {
   fullName: string;
@@ -30,7 +30,9 @@ export function EnquiryForm() {
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(
+    null,
+  );
 
   const nameRef = useRef<HTMLInputElement>(null);
   const mobileRef = useRef<HTMLInputElement>(null);
@@ -140,7 +142,8 @@ export function EnquiryForm() {
       } else {
         setStatusMsg({
           type: "error",
-          text: data.message || "Could not submit enquiry. Please check your details and try again.",
+          text:
+            data.message || "Could not submit enquiry. Please check your details and try again.",
         });
       }
     } catch {
@@ -158,12 +161,12 @@ export function EnquiryForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby="enquiry-form-heading"
-      className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8"
+      className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8"
     >
-      <h3 id="enquiry-form-heading" className="text-xl font-black text-slate-900">
+      <h3 id="enquiry-form-heading" className="font-display text-xl font-bold text-ink">
         Request Onboarding / Enquiry
       </h3>
-      <p className="mt-1 text-sm text-slate-600">
+      <p className="mt-1 text-sm text-ink-soft">
         Fill out your details and our team will help list your library or answer your questions.
       </p>
 
@@ -183,15 +186,15 @@ export function EnquiryForm() {
 
       <div className="mt-6 space-y-5">
         <fieldset>
-          <legend className="text-sm font-extrabold text-slate-800">I am a</legend>
-          <div className="mt-2 grid grid-cols-3 gap-2">
+          <legend className="text-sm font-medium text-ink">I am a</legend>
+          <div className="mt-2 grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface-2 p-1">
             {(["Library Owner", "Student", "Other"] as const).map((role) => (
               <label
                 key={role}
-                className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border px-3 py-2 text-center text-xs font-extrabold transition-colors sm:text-sm ${
+                className={`flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-2 py-2 text-center text-xs font-semibold transition-all has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-600 has-[:focus-visible]:outline-offset-2 sm:text-sm ${
                   values.userType === role
-                    ? "border-[#0F4DD2] bg-[#EEF3FF] text-[#0F4DD2]"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                    ? "bg-surface text-ink shadow-xs"
+                    : "text-ink-soft hover:text-ink"
                 }`}
               >
                 <input
@@ -209,15 +212,15 @@ export function EnquiryForm() {
         </fieldset>
 
         <div>
-          <label htmlFor="enq-type" className="block text-sm font-extrabold text-slate-800">
-            Enquiry Type <span aria-hidden="true" className="text-rose-600">*</span>
+          <label htmlFor="enq-type" className="block text-sm font-medium text-ink">
+            Enquiry Type <span aria-hidden="true" className="text-danger-600">*</span>
           </label>
           <select
             id="enq-type"
             name="enquiryType"
             value={values.enquiryType}
             onChange={(e) => handleChange("enquiryType", e.target.value)}
-            className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base font-semibold text-slate-900"
+            className="mt-1.5 min-h-12 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-base font-medium text-ink"
           >
             <option value="List Your Library">List Your Library</option>
             <option value="Open New Library">Open New Library (Consultation)</option>
@@ -228,8 +231,8 @@ export function EnquiryForm() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="enq-name" className="block text-sm font-extrabold text-slate-800">
-              Full Name <span aria-hidden="true" className="text-rose-600">*</span>
+            <label htmlFor="enq-name" className="block text-sm font-medium text-ink">
+              Full Name <span aria-hidden="true" className="text-danger-600">*</span>
             </label>
             <input
               ref={nameRef}
@@ -246,19 +249,19 @@ export function EnquiryForm() {
               onChange={(e) => handleChange("fullName", e.target.value)}
               onBlur={() => handleBlur("fullName")}
               placeholder="e.g. Rajesh Kumar"
-              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900"
+              className="mt-1.5 min-h-12 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-base text-ink placeholder:text-faint"
             />
             {errors.fullName && (
-              <p id="err-name" className="mt-1.5 text-xs font-bold text-rose-600">
+              <p id="err-name" className="mt-1.5 text-xs font-semibold text-danger-600">
                 {errors.fullName}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="enq-mobile" className="block text-sm font-extrabold text-slate-800">
+            <label htmlFor="enq-mobile" className="block text-sm font-medium text-ink">
               Mobile / WhatsApp (10 digits){" "}
-              <span aria-hidden="true" className="text-rose-600">*</span>
+              <span aria-hidden="true" className="text-danger-600">*</span>
             </label>
             <input
               ref={mobileRef}
@@ -276,10 +279,10 @@ export function EnquiryForm() {
               onChange={(e) => handleChange("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))}
               onBlur={() => handleBlur("mobile")}
               placeholder="9876543210"
-              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900"
+              className="mt-1.5 min-h-12 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-base text-ink placeholder:text-faint"
             />
             {errors.mobile && (
-              <p id="err-mobile" className="mt-1.5 text-xs font-bold text-rose-600">
+              <p id="err-mobile" className="mt-1.5 text-xs font-semibold text-danger-600">
                 {errors.mobile}
               </p>
             )}
@@ -288,7 +291,7 @@ export function EnquiryForm() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="enq-email" className="block text-sm font-extrabold text-slate-800">
+            <label htmlFor="enq-email" className="block text-sm font-medium text-ink">
               Email Address (optional)
             </label>
             <input
@@ -307,18 +310,18 @@ export function EnquiryForm() {
               onChange={(e) => handleChange("email", e.target.value)}
               onBlur={() => handleBlur("email")}
               placeholder="name@example.com"
-              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900"
+              className="mt-1.5 min-h-12 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-base text-ink placeholder:text-faint"
             />
             {errors.email && (
-              <p id="err-email" className="mt-1.5 text-xs font-bold text-rose-600">
+              <p id="err-email" className="mt-1.5 text-xs font-semibold text-danger-600">
                 {errors.email}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor="enq-address" className="block text-sm font-extrabold text-slate-800">
-              City / Area Address <span aria-hidden="true" className="text-rose-600">*</span>
+            <label htmlFor="enq-address" className="block text-sm font-medium text-ink">
+              City / Area Address <span aria-hidden="true" className="text-danger-600">*</span>
             </label>
             <input
               ref={addressRef}
@@ -335,10 +338,10 @@ export function EnquiryForm() {
               onChange={(e) => handleChange("address", e.target.value)}
               onBlur={() => handleBlur("address")}
               placeholder="e.g. Boring Road, Patna"
-              className="mt-1.5 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900"
+              className="mt-1.5 min-h-12 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-base text-ink placeholder:text-faint"
             />
             {errors.address && (
-              <p id="err-address" className="mt-1.5 text-xs font-bold text-rose-600">
+              <p id="err-address" className="mt-1.5 text-xs font-semibold text-danger-600">
                 {errors.address}
               </p>
             )}
@@ -346,7 +349,7 @@ export function EnquiryForm() {
         </div>
 
         <div>
-          <label htmlFor="enq-msg" className="block text-sm font-extrabold text-slate-800">
+          <label htmlFor="enq-msg" className="block text-sm font-medium text-ink">
             Message / Total Seats (optional)
           </label>
           <textarea
@@ -357,23 +360,29 @@ export function EnquiryForm() {
             value={values.message}
             onChange={(e) => handleChange("message", e.target.value)}
             placeholder="Tell us about your library seat count, shifts, or question..."
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white p-3.5 text-base text-slate-900"
+            className="mt-1.5 w-full rounded-lg border border-line-strong bg-surface p-3.5 text-base text-ink placeholder:text-faint"
           />
         </div>
 
         <div aria-live="polite" role="status">
           {statusMsg && (
             <div
-              className={`flex items-start gap-2.5 rounded-2xl border p-4 text-sm font-bold ${
+              className={`flex items-start gap-2.5 rounded-xl border p-4 text-sm font-medium ${
                 statusMsg.type === "success"
-                  ? "border-[#26B891]/40 bg-[#ECF9F5] text-[#065F46]"
-                  : "border-rose-200 bg-rose-50 text-rose-700"
+                  ? "border-success-200 bg-success-50 text-success-700"
+                  : "border-danger-200 bg-danger-50 text-danger-700"
               }`}
             >
               {statusMsg.type === "success" ? (
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#26B891]" aria-hidden="true" />
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-success-600"
+                  aria-hidden="true"
+                />
               ) : (
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
+                <AlertCircle
+                  className="mt-0.5 h-5 w-5 shrink-0 text-danger-600"
+                  aria-hidden="true"
+                />
               )}
               <span>{statusMsg.text}</span>
             </div>
@@ -383,7 +392,7 @@ export function EnquiryForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0F4DD2] px-6 text-base font-extrabold text-white shadow-lg shadow-[#0F4DD2]/25 transition-all hover:bg-[#0A3EB2] disabled:cursor-not-allowed disabled:opacity-65"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-700 px-6 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-800 active:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-65"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>{submitting ? "Submitting Enquiry..." : "Submit Enquiry"}</span>

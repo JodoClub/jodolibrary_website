@@ -1,68 +1,70 @@
 import Link from "next/link";
 import { Mail, MapPin, ShieldCheck } from "lucide-react";
+import { GooglePlayButton } from "@/components/GooglePlayButton";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-[#090D16] text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="mt-auto border-t border-line bg-surface text-ink-soft">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3 rounded-xl">
+          <div className="space-y-3.5">
+            <Link href="/" className="inline-flex items-center gap-3 rounded-lg">
               <img
                 src="/images/app-icon.png"
                 alt="Jodo Library icon"
-                width={44}
-                height={44}
+                width={40}
+                height={40}
                 loading="lazy"
-                className="h-11 w-11 rounded-xl border border-white/15 object-cover"
+                className="h-10 w-10 rounded-xl border border-line bg-surface-2 object-cover"
               />
               <div>
-                <p className="text-lg font-extrabold tracking-tight text-white">jodolibrary</p>
-                <p className="text-xs font-semibold text-[#26B891]">Study spaces, made simple.</p>
+                <p className="font-display text-base font-bold text-ink">Jodo Library</p>
+                <p className="text-xs font-medium text-brand-700">Study spaces, made simple.</p>
               </div>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-muted">
               Built for Indian self-study libraries, reading rooms, and competitive exam aspirants.
-              Manage desks, shifts, attendance QR, and renewals in one place.
+              Manage desks, shifts, attendance QR, and renewals in one calm place.
             </p>
-            <p className="text-xs font-semibold text-slate-400">
+            <p className="text-xs font-medium text-muted">
               Official Website:{" "}
               <a
                 href="https://www.jodolibrary.in"
-                className="text-white underline decoration-[#26B891]/70 underline-offset-4 hover:text-[#26B891]"
+                className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800"
               >
                 www.jodolibrary.in
               </a>
             </p>
+            <div className="pt-1">
+              <GooglePlayButton />
+            </div>
           </div>
 
           <div>
-            <h2 className="text-xs font-extrabold tracking-widest text-slate-400 uppercase">
-              Platform
-            </h2>
+            <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">Platform</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/#features" className="hover:text-white">
+                <Link href="/#features" className="text-ink-soft transition-colors hover:text-ink">
                   Library Owner Tools
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-white">
-                  Student Discovery & QR Pass
+                <Link href="/#features" className="text-ink-soft transition-colors hover:text-ink">
+                  Student Discovery &amp; QR Pass
                 </Link>
               </li>
               <li>
-                <Link href="/#comparison" className="hover:text-white">
+                <Link href="/#comparison" className="text-ink-soft transition-colors hover:text-ink">
                   Compare Features
                 </Link>
               </li>
               <li>
-                <Link href="/#calculator" className="hover:text-white">
-                  Revenue & Time Calculator
+                <Link href="/#calculator" className="text-ink-soft transition-colors hover:text-ink">
+                  Revenue &amp; Time Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/#enquiry" className="hover:text-white">
+                <Link href="/#enquiry" className="text-ink-soft transition-colors hover:text-ink">
                   List Your Library
                 </Link>
               </li>
@@ -70,23 +72,29 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-extrabold tracking-widest text-slate-400 uppercase">
-              Legal & Admin
+            <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">
+              Legal &amp; Admin
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/privacy-policy" className="hover:text-white">
+                <Link
+                  href="/privacy-policy"
+                  className="text-ink-soft transition-colors hover:text-ink"
+                >
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-white">
+                <Link href="/terms" className="text-ink-soft transition-colors hover:text-ink">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="inline-flex items-center gap-1.5 hover:text-white">
-                  <ShieldCheck className="h-4 w-4 text-[#26B891]" aria-hidden="true" />
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-ink"
+                >
+                  <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
                   <span>Admin Control Panel</span>
                 </Link>
               </li>
@@ -94,17 +102,22 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-extrabold tracking-widest text-slate-400 uppercase">
+            <h2 className="text-xs font-semibold tracking-wider text-muted uppercase">
               Connect &amp; Hubs
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+            <ul className="mt-4 space-y-3 text-sm text-muted">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#26B891]" aria-hidden="true" />
-                <span>Patna · Delhi NCR · Lucknow · Prayagraj · Kota · Jaipur &amp; Pan-India</span>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                <span>
+                  Patna · Delhi NCR · Lucknow · Prayagraj · Kota · Jaipur &amp; Pan-India
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#26B891]" aria-hidden="true" />
-                <a href="mailto:support@jodolibrary.in" className="hover:text-white">
+                <Mail className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                <a
+                  href="mailto:support@jodolibrary.in"
+                  className="text-ink-soft transition-colors hover:text-ink"
+                >
                   support@jodolibrary.in
                 </a>
               </li>
@@ -112,16 +125,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-[13px] text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Jodo Library (www.jodolibrary.in). All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-white">
-              Terms of Service
-            </Link>
-          </div>
+          <p className="text-xs text-muted">Made in India for self-study libraries</p>
         </div>
       </div>
     </footer>

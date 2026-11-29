@@ -41,41 +41,41 @@ export default function TermsPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
+      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-12 sm:px-6">
         <Link
           href="/"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl px-2 text-sm font-bold text-[#0F4DD2] hover:underline"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-brand-700 hover:text-brand-800 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Back to Home</span>
         </Link>
 
-        <article className="mt-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EEF3FF] text-[#0F4DD2]">
-              <FileText className="h-6 w-6" aria-hidden="true" />
+        <article className="mt-4 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-10">
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+              <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                 Terms &amp; Conditions
               </h1>
-              <p className="text-xs font-semibold text-slate-500">
+              <p className="text-xs font-medium text-muted">
                 Effective for Jodo Library App &amp; www.jodolibrary.in
               </p>
             </div>
           </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-6 text-sm leading-relaxed text-ink-soft sm:text-base">
             Welcome to Jodo Library. By creating an account, accessing our mobile apps, or using{" "}
-            <span className="font-bold text-slate-800">www.jodolibrary.in</span>, you agree to
-            comply with and be bound by the following terms of service:
+            <span className="font-semibold text-ink">www.jodolibrary.in</span>, you agree to comply
+            with and be bound by the following terms of service:
           </p>
 
-          <div className="mt-8 space-y-6">
+          <div className="mt-8 space-y-4">
             {TERMS_SECTIONS.map((sec) => (
-              <section key={sec.title} className="rounded-2xl bg-[#F8FAFC] p-5">
-                <h2 className="text-base font-extrabold text-slate-900">{sec.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{sec.body}</p>
+              <section key={sec.title} className="rounded-xl border border-line bg-canvas p-5">
+                <h2 className="text-base font-semibold text-ink">{sec.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{sec.body}</p>
               </section>
             ))}
           </div>

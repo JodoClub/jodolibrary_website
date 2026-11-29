@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ShieldCheck } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Menu, ShieldCheck, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
   { href: "/#features", label: "Features" },
-  { href: "/#comparison", label: "Why Jodo" },
-  { href: "/#calculator", label: "ROI Calculator" },
-  { href: "/#cities", label: "Cities" },
-  { href: "/#enquiry", label: "Contact / List Library" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#comparison", label: "Compare" },
+  { href: "/#calculator", label: "Calculator" },
+  { href: "/#enquiry", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -22,20 +22,20 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 border-b border-line/80 bg-surface/90 backdrop-blur supports-[backdrop-filter]:bg-surface/75">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
           aria-current={pathname === "/" ? "page" : undefined}
-          className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-offset-4"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg py-1 focus-visible:outline-offset-4"
         >
           <img
             src="/images/logo-transparent.png"
             alt="Jodo Library home"
-            width={148}
-            height={42}
+            width={140}
+            height={38}
             fetchPriority="high"
-            className="h-9 w-auto object-contain sm:h-10"
+            className="h-8 w-auto object-contain sm:h-9"
           />
         </Link>
 
@@ -48,10 +48,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
-                    className={`inline-flex min-h-[40px] items-center rounded-xl px-3.5 py-2 text-sm font-bold whitespace-nowrap transition-colors ${
+                    className={`inline-flex min-h-9 items-center rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                       isCurrent
-                        ? "border border-[#0F4DD2]/25 bg-[#EEF3FF] text-[#0F4DD2]"
-                        : "text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                        ? "border border-brand-200 bg-brand-50 text-brand-800"
+                        : "text-ink-soft hover:bg-surface-2 hover:text-ink"
                     }`}
                   >
                     {item.label}
@@ -63,22 +63,22 @@ export function SiteHeader() {
               <Link
                 href="/admin"
                 aria-current={pathname === "/admin" ? "page" : undefined}
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold whitespace-nowrap transition-colors ${
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                   pathname === "/admin"
-                    ? "border border-[#0F4DD2]/30 bg-[#EEF3FF] text-[#0F4DD2]"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                    ? "border border-brand-200 bg-brand-50 text-brand-800"
+                    : "text-ink-soft hover:bg-surface-2 hover:text-ink"
                 }`}
               >
-                <ShieldCheck className="h-4 w-4 text-[#26B891]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
                 <span>Admin</span>
               </Link>
             </li>
           </ul>
 
-          <div className="hidden items-center gap-2.5 sm:flex">
+          <div className="hidden items-center sm:flex">
             <Link
               href="/#enquiry"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0F4DD2] px-4 py-2 text-sm font-extrabold text-white shadow-sm shadow-[#0F4DD2]/25 whitespace-nowrap transition-all hover:bg-[#0A3EB2]"
+              className="inline-flex min-h-9 items-center justify-center rounded-lg bg-brand-700 px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-xs whitespace-nowrap transition-colors hover:bg-brand-800 active:bg-brand-900"
             >
               List Your Library
             </Link>
@@ -90,7 +90,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-primary-nav"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-surface text-ink hover:bg-surface-2 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -104,15 +104,15 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-primary-nav"
-          className="border-t border-slate-200 bg-white px-4 py-4 shadow-xl lg:hidden"
+          className="border-t border-line bg-surface px-4 py-4 shadow-pop lg:hidden"
         >
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center rounded-xl px-4 text-sm font-bold text-slate-800 hover:bg-[#EEF3FF] hover:text-[#0F4DD2]"
+                  className="flex min-h-11 items-center rounded-lg px-3.5 text-sm font-medium text-ink-soft hover:bg-brand-50 hover:text-brand-800"
                 >
                   {item.label}
                 </Link>
@@ -123,9 +123,9 @@ export function SiteHeader() {
                 href="/admin"
                 aria-current={pathname === "/admin" ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[48px] items-center gap-2 rounded-xl px-4 text-sm font-bold text-slate-800 hover:bg-[#EEF3FF] hover:text-[#0F4DD2]"
+                className="flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-medium text-ink-soft hover:bg-brand-50 hover:text-brand-800"
               >
-                <ShieldCheck className="h-4 w-4 text-[#26B891]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
                 <span>Admin Portal</span>
               </Link>
             </li>
@@ -133,9 +133,9 @@ export function SiteHeader() {
               <Link
                 href="/#enquiry"
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#0F4DD2] px-4 text-sm font-extrabold text-white"
+                className="flex min-h-11 w-full items-center justify-center rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white shadow-xs hover:bg-brand-800"
               >
-                List Your Library — Get Started
+                List Your Library
               </Link>
             </li>
           </ul>

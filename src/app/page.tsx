@@ -2,18 +2,16 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  CheckCircle2,
   MapPin,
   Minus,
   QrCode,
   ShieldCheck,
   Smartphone,
-  Sparkles,
-  Zap,
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { HeroPreview } from "@/components/HeroPreview";
+import { GooglePlayButton } from "@/components/GooglePlayButton";
+import { ScrollShowcase3D } from "@/components/ScrollShowcase3D";
 import { FeaturesShowcase } from "@/components/FeaturesShowcase";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -37,7 +35,7 @@ const COMPARISON_ROWS = [
   {
     feature: "Setup Time (Desks & Standee QR)",
     register: "Days of manual numbering",
-    others: "30-60 min CSV / manual setup",
+    others: "30–60 min CSV / manual setup",
     jodo: "Under 2 minutes (Auto-generated)",
   },
   {
@@ -66,83 +64,108 @@ const COMPARISON_ROWS = [
   },
 ];
 
+const HERO_CHECKLIST = [
+  "Rupees (₹), +91 & IST dates",
+  "Multi-shift & AC/Non-AC plans",
+  "Works on phone, tablet or laptop",
+  "Owner Console & Student App",
+];
+
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
 
       <main id="main-content" className="flex-1">
-        {/* Hero Section matching Flutter Welcome Screen #090D16 Hero Card */}
-        <section className="mx-auto max-w-7xl px-4 pt-6 pb-12 sm:px-6 lg:px-8 lg:pt-10">
-          <div className="relative overflow-hidden rounded-[36px] bg-[#090D16] p-6 text-white shadow-2xl shadow-slate-900/20 sm:p-10 lg:p-14">
-            {/* Subtle radial brand glow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#0F4DD2]/25 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#26B891]/15 blur-3xl"
-            />
+        {/* Hero Section in BookMyDesk light teal/canvas aesthetic */}
+        <section className="relative overflow-hidden border-b border-line bg-linear-to-b from-brand-50/70 via-canvas to-canvas">
+          <div
+            aria-hidden="true"
+            className="bg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"
+          />
 
-            <div className="relative grid items-center gap-10 lg:grid-cols-12">
-              <div className="space-y-6 lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-[#26B891]">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>India&apos;s Modern Study Library &amp; Abhyasika OS</span>
+          <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 lg:pt-20 lg:pb-24">
+            <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14">
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-surface px-3 py-1 text-xs font-medium text-brand-800 shadow-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                  <span>India&apos;s Modern Self-Study Library &amp; Abhyasika OS</span>
                 </div>
 
-                <h1 className="hero-title font-black text-white">
-                  Study spaces, <br />
-                  <span className="text-[#26B891]">made simple.</span>
-                </h1>
+                <div>
+                  <h1 className="font-display hero-title font-extrabold text-ink">Jodo Library</h1>
+                  <p className="mt-1.5 text-base font-semibold text-brand-700 sm:text-lg">
+                    Smart library desk management &amp; student discovery
+                  </p>
+                </div>
 
-                <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                  Discover the right desk or automate your entire library—visual floor maps,
-                  multi-shift fee tracking, digital standee QR attendance, and instant renewal
-                  alerts in one connected platform.
+                <p className="font-display text-[26px] leading-tight font-bold text-ink sm:text-[34px]">
+                  Study spaces, <span className="text-brand-700">made simple.</span>
                 </p>
 
-                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+                <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+                  Discover the right desk or automate your entire reading room—visual floor maps,
+                  multi-shift fee tracking, digital standee QR attendance, and instant renewal
+                  alerts in one calm place.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/#enquiry"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#0F4DD2] px-6 text-base font-extrabold text-white shadow-lg shadow-[#0F4DD2]/35 transition-all hover:bg-[#0A3EB2]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-700 px-6 text-base font-semibold text-white shadow-xs transition-colors hover:bg-brand-800 active:bg-brand-900"
                   >
                     <span>List Your Library</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
+                  <GooglePlayButton />
                   <Link
                     href="/#features"
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/8 px-6 text-base font-extrabold text-white transition-all hover:bg-white/15"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface px-5 text-base font-semibold text-ink shadow-xs transition-colors hover:bg-surface-2"
                   >
-                    <span>Explore Features</span>
+                    <span>See features</span>
                   </Link>
                 </div>
 
-                <div className="grid grid-cols-3 gap-4 border-t border-white/12 pt-6">
+                <div className="flex items-center gap-2 text-xs font-medium text-muted">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+                  <span>Go live in under 2 minutes. Zero biometric hardware required.</span>
+                </div>
+
+                <ul className="grid gap-2.5 pt-1 sm:grid-cols-2">
+                  {HERO_CHECKLIST.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 text-sm text-ink-soft">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                        <Check className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="grid grid-cols-3 gap-4 border-t border-line pt-5">
                   <div>
-                    <p className="text-xl font-black text-white sm:text-2xl">100+</p>
-                    <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                      Libraries
+                    <p className="font-display tabular text-xl font-bold text-ink sm:text-2xl">
+                      100+
                     </p>
+                    <p className="text-xs font-medium text-muted">Active Libraries</p>
                   </div>
                   <div>
-                    <p className="text-xl font-black text-[#26B891] sm:text-2xl">4.9 ★</p>
-                    <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                      Avg. Rating
+                    <p className="font-display tabular text-xl font-bold text-brand-700 sm:text-2xl">
+                      4.9 ★
                     </p>
+                    <p className="text-xs font-medium text-muted">Avg. Rating</p>
                   </div>
                   <div>
-                    <p className="text-xl font-black text-white sm:text-2xl">24×7</p>
-                    <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                      Support
+                    <p className="font-display tabular text-xl font-bold text-ink sm:text-2xl">
+                      24×7
                     </p>
+                    <p className="text-xs font-medium text-muted">Partner Support</p>
                   </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <HeroPreview />
+              <div>
+                <ScrollShowcase3D />
               </div>
             </div>
           </div>
@@ -152,34 +175,37 @@ export default function HomePage() {
         <FeaturesShowcase />
 
         {/* How It Works in 3 Steps */}
-        <section className="border-y border-slate-200 bg-white py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section id="how-it-works" className="border-b border-line bg-canvas py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECF9F5] px-3.5 py-1 text-xs font-extrabold text-[#1E9C7A] uppercase">
-                <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Go Live in Under 2 Minutes</span>
-              </span>
-              <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-900">
+              <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase">
+                How It Works
+              </p>
+              <h2 className="font-display mt-2 text-[28px] leading-tight font-bold text-ink sm:text-4xl">
                 From paper register to smart library in 3 steps
               </h2>
+              <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                Set up your study desks, print your entrance QR standee, and automate monthly fee
+                renewals without technical setup.
+              </p>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
               {[
                 {
-                  step: "01",
+                  step: "1",
                   icon: Smartphone,
                   title: "One-Tap Google Onboarding",
-                  desc: "Sign up via Google, enter your library name, city, and total seat capacity. Jodo auto-creates your desks and entrance QR standee.",
+                  desc: "Sign up via Google, enter your library name, city, and total seat capacity. Jodo Library auto-creates your desks and entrance QR standee.",
                 },
                 {
-                  step: "02",
+                  step: "2",
                   icon: QrCode,
                   title: "Print Standee & Admit Students",
                   desc: "Add students by mobile number or accept online discovery requests. Assign shifts, generate digital fee receipts, and share seat pass.",
                 },
                 {
-                  step: "03",
+                  step: "3",
                   icon: ShieldCheck,
                   title: "Automated Attendance & Renewals",
                   desc: "Students scan at entry/exit. You track real-time occupancy, monthly collections, and automated expiry reminders—zero guesswork.",
@@ -189,16 +215,16 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.step}
-                    className="relative rounded-3xl border border-slate-200 bg-[#F8FAFC] p-7"
+                    className="scroll-reveal-card rounded-2xl border border-line bg-surface p-6 shadow-card"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0F4DD2] text-white">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      <span className="font-display inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white">
+                        {item.step}
                       </span>
-                      <span className="text-3xl font-black text-slate-200">{item.step}</span>
+                      <Icon className="h-5 w-5 text-brand-600" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-5 text-lg font-extrabold text-slate-900">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                    <h3 className="mt-5 text-lg font-semibold text-ink">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
                   </div>
                 );
               })}
@@ -207,64 +233,67 @@ export default function HomePage() {
         </section>
 
         {/* Comparison Table vs Competitors */}
-        <section id="comparison" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-black tracking-tight text-slate-900">
-              Why libraries switch to Jodo Library
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Designed from the ground up for Indian reading rooms—combining owner operations and
-              student discovery together.
-            </p>
-          </div>
+        <section id="comparison" className="border-b border-line bg-surface py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase">
+                Comparison
+              </p>
+              <h2 className="font-display mt-2 text-[28px] leading-tight font-bold text-ink sm:text-4xl">
+                Why libraries switch to Jodo Library
+              </h2>
+              <p className="mt-3 text-base text-ink-soft">
+                Designed from the ground up for Indian reading rooms—combining owner operations and
+                student discovery together.
+              </p>
+            </div>
 
-          <div className="mt-10 overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-              <caption className="sr-only">
-                Feature comparison between Paper Registers, Legacy Library Software, and Jodo Library
-              </caption>
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
-                  <th scope="col" className="px-6 py-4 font-extrabold text-slate-900">
-                    Capability
-                  </th>
-                  <th scope="col" className="px-6 py-4 font-bold text-slate-500">
-                    Paper Register / Excel
-                  </th>
-                  <th scope="col" className="px-6 py-4 font-bold text-slate-500">
-                    Traditional Tools
-                  </th>
-                  <th
-                    scope="col"
-                    className="bg-[#EEF3FF] px-6 py-4 font-black text-[#0F4DD2]"
-                  >
-                    Jodo Library
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature}>
-                    <th scope="row" className="px-6 py-4 font-bold text-slate-900">
-                      {row.feature}
+            <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-surface shadow-card">
+              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                <caption className="sr-only">
+                  Feature comparison between Paper Registers, Legacy Library Software, and Jodo
+                  Library
+                </caption>
+                <thead>
+                  <tr className="border-b border-line bg-surface-2/70">
+                    <th scope="col" className="px-6 py-4 font-semibold text-ink">
+                      Capability
                     </th>
-                    <td className="px-6 py-4 text-slate-500">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Minus className="h-4 w-4 text-slate-400" aria-hidden="true" />
-                        <span>{row.register}</span>
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 text-slate-600">{row.others}</td>
-                    <td className="bg-[#EEF3FF]/45 px-6 py-4 font-extrabold text-slate-900">
-                      <span className="inline-flex items-center gap-2">
-                        <Check className="h-4 w-4 shrink-0 text-[#26B891]" aria-hidden="true" />
-                        <span>{row.jodo}</span>
-                      </span>
-                    </td>
+                    <th scope="col" className="px-6 py-4 font-medium text-muted">
+                      Paper Register / Excel
+                    </th>
+                    <th scope="col" className="px-6 py-4 font-medium text-muted">
+                      Traditional Tools
+                    </th>
+                    <th scope="col" className="bg-brand-50 px-6 py-4 font-bold text-brand-800">
+                      Jodo Library
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature}>
+                      <th scope="row" className="px-6 py-4 font-semibold text-ink">
+                        {row.feature}
+                      </th>
+                      <td className="px-6 py-4 text-muted">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Minus className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
+                          <span>{row.register}</span>
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 text-ink-soft">{row.others}</td>
+                      <td className="bg-brand-50/50 px-6 py-4 font-semibold text-ink">
+                        <span className="inline-flex items-center gap-2">
+                          <Check className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+                          <span>{row.jodo}</span>
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -272,63 +301,107 @@ export default function HomePage() {
         <RoiCalculator />
 
         {/* Active Study Hubs / Cities */}
-        <section id="cities" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xs">
-            <h2 className="text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-              Powering aspirant study hubs across India
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-600">
-              From UPSC &amp; BPSC hubs in Patna and Delhi NCR to JEE/NEET corridors in Kota and
-              Jaipur—onboard your city&apos;s reading room today.
-            </p>
-            <ul className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-              {STUDY_CITIES.map((city) => (
-                <li
-                  key={city}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-4 py-2 text-xs font-extrabold text-slate-800"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-[#0F4DD2]" aria-hidden="true" />
-                  <span>{city}</span>
-                </li>
-              ))}
-            </ul>
+        <section id="cities" className="border-b border-line bg-surface py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="rounded-2xl border border-line bg-canvas/70 p-8 text-center shadow-card sm:p-10">
+              <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase">
+                Pan-India Presence
+              </p>
+              <h2 className="font-display mt-2 text-2xl font-bold text-ink sm:text-3xl">
+                Powering aspirant study hubs across India
+              </h2>
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
+                From UPSC &amp; BPSC hubs in Patna and Delhi NCR to JEE/NEET corridors in Kota and
+                Jaipur—onboard your city&apos;s reading room today.
+              </p>
+              <ul className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+                {STUDY_CITIES.map((city) => (
+                  <li
+                    key={city}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink shadow-xs"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+                    <span>{city}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* Enquiry & Contact Section */}
-        <section id="enquiry" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF3FF] px-3.5 py-1 text-xs font-extrabold text-[#0F4DD2] uppercase">
-                Partner Onboarding &amp; Support
-              </span>
-              <h2 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-                Ready to list your library or need help?
-              </h2>
-              <p className="text-base leading-relaxed text-slate-600">
-                Whether you run an existing study library, are launching a new reading room, or are
-                a student needing account assistance—submit your enquiry and our team will connect
-                directly.
-              </p>
+        <section id="enquiry" className="border-b border-line bg-canvas py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="grid items-start gap-10 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-5">
+                <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase">
+                  Partner Onboarding &amp; Support
+                </p>
+                <h2 className="font-display text-[28px] leading-tight font-bold text-ink sm:text-4xl">
+                  Ready to list your library or need help?
+                </h2>
+                <p className="text-base leading-relaxed text-ink-soft">
+                  Whether you run an existing study library, are launching a new reading room, or
+                  are a student needing account assistance—submit your enquiry and our team will
+                  connect directly.
+                </p>
 
-              <ul className="space-y-3 pt-2 text-sm font-semibold text-slate-700">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#26B891]" aria-hidden="true" />
-                  <span>Instant digital desk setup &amp; standee QR generation</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#26B891]" aria-hidden="true" />
-                  <span>Dedicated account recovery &amp; onboarding assistance</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#26B891]" aria-hidden="true" />
-                  <span>No biometric hardware cost required to start</span>
-                </li>
-              </ul>
+                <ul className="space-y-3 pt-2 text-sm font-medium text-ink-soft">
+                  <li className="flex items-center gap-2.5">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span>Instant digital desk setup &amp; standee QR generation</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span>Dedicated account recovery &amp; onboarding assistance</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-800">
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                    <span>No biometric hardware cost required to start</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="lg:col-span-7">
+                <EnquiryForm />
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div className="lg:col-span-7">
-              <EnquiryForm />
+        {/* Closing CTA Banner matching BookMyDesk */}
+        <section className="bg-surface py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="closing-banner-glow rounded-3xl px-6 py-12 text-center shadow-sheet sm:px-12 sm:py-16">
+              <h2 className="font-display text-[28px] leading-tight font-bold text-white sm:text-4xl">
+                Ready to retire the paper register?
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-brand-100">
+                Set up your study library in a couple of minutes—visual seat maps, digital standee
+                QR attendance, and automated fee reminders.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/#enquiry"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-6 text-sm font-semibold text-brand-800 shadow-xs transition-colors hover:bg-brand-50"
+                >
+                  <span>List Your Library</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <GooglePlayButton variant="light" />
+                <Link
+                  href="/#features"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg px-6 text-sm font-semibold text-brand-50 ring-1 ring-white/25 transition-colors hover:bg-white/10"
+                >
+                  Explore Features
+                </Link>
+              </div>
             </div>
           </div>
         </section>

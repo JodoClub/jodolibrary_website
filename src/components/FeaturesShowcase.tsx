@@ -87,75 +87,77 @@ export function FeaturesShowcase() {
   const items = tab === "owner" ? OWNER_FEATURES : STUDENT_FEATURES;
 
   return (
-    <section id="features" className="mx-auto max-w-7xl px-4 py-18 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-3xl text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0F4DD2]/20 bg-[#EEF3FF] px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#0F4DD2] uppercase">
-          Built for Both Sides of the Desk
-        </span>
-        <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-          Everything you need to run — or study in — a modern library
-        </h2>
-        <p className="mt-3 text-base text-slate-600">
-          Unlike clunky register apps, Jodo Library connects library owners and aspirants seamlessly
-          with dedicated workflows.
-        </p>
+    <section id="features" className="border-b border-line bg-surface py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold tracking-wide text-brand-700 uppercase">
+            Built for Both Sides of the Desk
+          </p>
+          <h2 className="font-display mt-2 text-[28px] leading-tight font-bold text-ink sm:text-4xl">
+            Everything your reading room needs
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-ink-soft sm:text-lg">
+            Built around how self-study libraries work — seats, shifts, standee QR check-ins, and
+            student discovery in one calm platform.
+          </p>
 
-        <div
-          role="tablist"
-          aria-label="Select audience features"
-          className="mt-7 inline-grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "owner"}
-            onClick={() => setTab("owner")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold transition-all ${
-              tab === "owner"
-                ? "bg-[#0F4DD2] text-white shadow-sm shadow-[#0F4DD2]/25"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
+          <div
+            role="tablist"
+            aria-label="Select audience features"
+            className="mt-7 inline-grid grid-cols-2 gap-1 rounded-xl border border-line bg-surface-2 p-1"
           >
-            <Building2 className="h-4 w-4" aria-hidden="true" />
-            <span>For Library Owners</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "student"}
-            onClick={() => setTab("student")}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-extrabold transition-all ${
-              tab === "student"
-                ? "bg-[#26B891] text-white shadow-sm shadow-[#26B891]/25"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <GraduationCap className="h-4 w-4" aria-hidden="true" />
-            <span>For Students</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => {
-          const Icon = item.icon;
-          const accent =
-            tab === "owner"
-              ? "bg-[#EEF3FF] text-[#0F4DD2]"
-              : "bg-[#ECF9F5] text-[#1E9C7A]";
-          return (
-            <article
-              key={item.title}
-              className="group rounded-3xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0F4DD2]/30 hover:shadow-lg"
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "owner"}
+              onClick={() => setTab("owner")}
+              className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-all ${
+                tab === "owner"
+                  ? "bg-surface text-ink shadow-xs"
+                  : "text-ink-soft hover:text-ink"
+              }`}
             >
-              <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${accent}`}>
-                <Icon className="h-6 w-6" aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 text-lg font-extrabold text-slate-900">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-            </article>
-          );
-        })}
+              <Building2 className="h-4 w-4 text-brand-700" aria-hidden="true" />
+              <span>For Library Owners</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "student"}
+              onClick={() => setTab("student")}
+              className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-all ${
+                tab === "student"
+                  ? "bg-surface text-ink shadow-xs"
+                  : "text-ink-soft hover:text-ink"
+              }`}
+            >
+              <GraduationCap className="h-4 w-4 text-brand-700" aria-hidden="true" />
+              <span>For Students</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => {
+            const Icon = item.icon;
+            const accent =
+              tab === "owner"
+                ? "bg-brand-50 text-brand-700 ring-1 ring-brand-100"
+                : "bg-success-50 text-success-700 ring-1 ring-success-100";
+            return (
+              <article
+                key={item.title}
+                className="scroll-reveal-card rounded-2xl border border-line bg-surface p-5 shadow-card transition-shadow hover:shadow-pop sm:p-6"
+              >
+                <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${accent}`}>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-ink">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

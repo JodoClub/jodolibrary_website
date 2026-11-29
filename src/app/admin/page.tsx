@@ -66,40 +66,40 @@ export default function AdminDashboardPage() {
     <>
       <SiteHeader />
 
-      <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-[#090D16] p-6 text-white sm:flex-row sm:items-center sm:p-8">
+      <main id="main-content" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+        <div className="closing-banner-glow flex flex-col justify-between gap-4 rounded-2xl p-6 text-white shadow-card sm:flex-row sm:items-center sm:p-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-extrabold text-[#26B891]">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-brand-200">
+              <ShieldCheck className="h-4 w-4 text-brand-300" aria-hidden="true" />
               <span>www.jodolibrary.in/admin</span>
             </div>
-            <h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+            <h1 className="font-display mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
               Jodo Library Super Admin Portal
             </h1>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-brand-100">
               Centralized control plane for registered library owners, city-wise growth, and
               student counts.
             </p>
           </div>
           <Link
             href="/"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white hover:bg-white/15"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-white/12 px-4 text-sm font-semibold text-white ring-1 ring-white/25 transition-colors hover:bg-white/20"
           >
             View Public Website
           </Link>
         </div>
 
         {/* Backend API Connection Bar */}
-        <section className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section className="mt-6 rounded-2xl border border-line bg-surface p-6 shadow-card">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-[#0F4DD2] uppercase">
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-brand-700 uppercase">
                 <Database className="h-4 w-4" aria-hidden="true" />
                 <span>API Integration Status</span>
               </div>
-              <p className="text-sm font-semibold text-slate-700">{statusNote}</p>
-              <p className="text-xs text-slate-500">
-                Target API Base: <code className="font-mono text-slate-800">{API_BASE_URL}</code>
+              <p className="text-sm font-medium text-ink">{statusNote}</p>
+              <p className="text-xs text-muted">
+                Target API Base: <code className="font-mono text-ink-soft">{API_BASE_URL}</code>
               </p>
             </div>
 
@@ -113,14 +113,17 @@ export default function AdminDashboardPage() {
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 placeholder="Paste Super Admin JWT (when ready)"
-                className="min-h-[44px] w-full rounded-xl border border-slate-300 px-3.5 text-sm sm:w-64"
+                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-sm text-ink placeholder:text-faint sm:w-64"
               />
               <button
                 type="submit"
                 disabled={syncing}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0F4DD2] px-4 text-sm font-extrabold text-white hover:bg-[#0A3EB2] disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-700 px-4 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-800 disabled:opacity-60"
               >
-                <RefreshCw className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`} aria-hidden="true" />
+                <RefreshCw
+                  className={`h-4 w-4 ${syncing ? "animate-spin" : ""}`}
+                  aria-hidden="true"
+                />
                 <span>{syncing ? "Syncing..." : "Sync Live Data"}</span>
               </button>
             </form>
@@ -128,23 +131,50 @@ export default function AdminDashboardPage() {
         </section>
 
         {/* KPI Cards */}
-        <section aria-label="Platform metrics" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section
+          aria-label="Platform metrics"
+          className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {[
-            { label: "Registered Libraries", value: stats.totalLibraries, icon: Building2, tone: "text-[#0F4DD2] bg-[#EEF3FF]" },
-            { label: "Library Owners", value: stats.totalOwners, icon: Users, tone: "text-[#1E9C7A] bg-[#ECF9F5]" },
-            { label: "Total Students", value: stats.totalStudents, icon: GraduationCap, tone: "text-[#0F4DD2] bg-[#EEF3FF]" },
-            { label: "Active Cities", value: stats.totalCities, icon: MapPin, tone: "text-[#1E9C7A] bg-[#ECF9F5]" },
+            {
+              label: "Registered Libraries",
+              value: stats.totalLibraries,
+              icon: Building2,
+              tone: "bg-brand-50 text-brand-700 ring-1 ring-brand-100",
+            },
+            {
+              label: "Library Owners",
+              value: stats.totalOwners,
+              icon: Users,
+              tone: "bg-success-50 text-success-700 ring-1 ring-success-100",
+            },
+            {
+              label: "Total Students",
+              value: stats.totalStudents,
+              icon: GraduationCap,
+              tone: "bg-brand-50 text-brand-700 ring-1 ring-brand-100",
+            },
+            {
+              label: "Active Cities",
+              value: stats.totalCities,
+              icon: MapPin,
+              tone: "bg-success-50 text-success-700 ring-1 ring-success-100",
+            },
           ].map((kpi) => {
             const Icon = kpi.icon;
             return (
-              <div key={kpi.label} className="rounded-3xl border border-slate-200 bg-white p-5">
+              <div key={kpi.label} className="rounded-2xl border border-line bg-surface p-5 shadow-card">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-slate-500 uppercase">{kpi.label}</span>
-                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${kpi.tone}`}>
+                  <span className="text-xs font-semibold tracking-wide text-muted uppercase">
+                    {kpi.label}
+                  </span>
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${kpi.tone}`}
+                  >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
-                <p className="mt-3 text-3xl font-black text-slate-900">{kpi.value}</p>
+                <p className="font-display tabular mt-3 text-3xl font-bold text-ink">{kpi.value}</p>
               </div>
             );
           })}
@@ -152,25 +182,27 @@ export default function AdminDashboardPage() {
 
         {/* City Breakdown + Registered Libraries Table Shell */}
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 lg:col-span-4">
-            <h2 className="text-base font-black text-slate-900">City-Wise Breakdown</h2>
-            <p className="mt-1 text-xs text-slate-500">
+          <section className="rounded-2xl border border-line bg-surface p-6 shadow-card lg:col-span-4">
+            <h2 className="font-display text-base font-bold text-ink">City-Wise Breakdown</h2>
+            <p className="mt-1 text-xs text-muted">
               Libraries &amp; students count per city once live API is connected.
             </p>
 
             {cities.length === 0 ? (
-              <div className="mt-5 rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-6 text-center text-xs font-semibold text-slate-500">
-                No live city data loaded yet. Connect <code className="font-mono">/super-admin/overview</code> to populate city analytics.
+              <div className="mt-5 rounded-xl border border-dashed border-line-strong bg-surface-2/60 p-6 text-center text-xs font-medium text-muted">
+                No live city data loaded yet. Connect{" "}
+                <code className="font-mono text-ink-soft">/super-admin/overview</code> to populate
+                city analytics.
               </div>
             ) : (
               <ul className="mt-4 space-y-2.5">
                 {cities.map((c) => (
                   <li
                     key={c.city}
-                    className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm"
+                    className="flex items-center justify-between rounded-xl border border-line bg-surface-2/60 px-4 py-3 text-sm"
                   >
-                    <span className="font-extrabold text-slate-900">{c.city}</span>
-                    <span className="text-xs font-bold text-slate-600">
+                    <span className="font-semibold text-ink">{c.city}</span>
+                    <span className="tabular text-xs font-medium text-ink-soft">
                       {c.librariesCount} Libs · {c.studentsCount} Students
                     </span>
                   </li>
@@ -179,17 +211,19 @@ export default function AdminDashboardPage() {
             )}
           </section>
 
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 lg:col-span-8">
+          <section className="rounded-2xl border border-line bg-surface p-6 shadow-card lg:col-span-8">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <h2 className="text-base font-black text-slate-900">Registered Library Owners</h2>
-                <p className="text-xs text-slate-500">Filter by city, owner name, or library title</p>
+                <h2 className="font-display text-base font-bold text-ink">
+                  Registered Library Owners
+                </h2>
+                <p className="text-xs text-muted">Filter by city, owner name, or library title</p>
               </div>
 
               <search className="flex flex-wrap items-center gap-2">
                 <div className="relative">
                   <Search
-                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-faint"
                     aria-hidden="true"
                   />
                   <label htmlFor="admin-search" className="sr-only">
@@ -201,7 +235,7 @@ export default function AdminDashboardPage() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search owner or library..."
-                    className="min-h-[40px] rounded-xl border border-slate-300 pr-3 pl-9 text-sm"
+                    className="min-h-10 rounded-lg border border-line-strong bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-faint"
                   />
                 </div>
                 <label htmlFor="admin-city-filter" className="sr-only">
@@ -211,7 +245,7 @@ export default function AdminDashboardPage() {
                   id="admin-city-filter"
                   value={cityFilter}
                   onChange={(e) => setCityFilter(e.target.value)}
-                  className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold"
+                  className="min-h-10 rounded-lg border border-line-strong bg-surface px-3 text-sm font-medium text-ink"
                 >
                   <option value="ALL">All Cities</option>
                   {cities.map((c) => (
@@ -227,30 +261,45 @@ export default function AdminDashboardPage() {
               <table className="w-full border-collapse text-left text-sm">
                 <caption className="sr-only">Registered library owners directory</caption>
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-extrabold text-slate-500 uppercase">
-                    <th scope="col" className="py-3 pr-4">Library</th>
-                    <th scope="col" className="py-3 pr-4">Owner</th>
-                    <th scope="col" className="py-3 pr-4">City</th>
-                    <th scope="col" className="py-3 pr-4">Seats</th>
-                    <th scope="col" className="py-3">Students</th>
+                  <tr className="border-b border-line text-xs font-semibold tracking-wide text-muted uppercase">
+                    <th scope="col" className="py-3 pr-4">
+                      Library
+                    </th>
+                    <th scope="col" className="py-3 pr-4">
+                      Owner
+                    </th>
+                    <th scope="col" className="py-3 pr-4">
+                      City
+                    </th>
+                    <th scope="col" className="py-3 pr-4">
+                      Seats
+                    </th>
+                    <th scope="col" className="py-3">
+                      Students
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredLibraries.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-xs font-semibold text-slate-500">
+                      <td colSpan={5} className="py-10 text-center text-xs font-medium text-muted">
                         Waiting for live Super Admin API connection (
-                        <code className="font-mono">GET {API_BASE_URL}/super-admin/overview</code>).
+                        <code className="font-mono text-ink-soft">
+                          GET {API_BASE_URL}/super-admin/overview
+                        </code>
+                        ).
                       </td>
                     </tr>
                   ) : (
                     filteredLibraries.map((lib) => (
-                      <tr key={lib.id} className="border-b border-slate-100">
-                        <td className="py-3 pr-4 font-bold text-slate-900">{lib.libraryName}</td>
-                        <td className="py-3 pr-4 text-slate-600">{lib.ownerName}</td>
-                        <td className="py-3 pr-4 text-slate-600">{lib.city}</td>
-                        <td className="py-3 pr-4 font-semibold text-slate-800">{lib.totalSeats}</td>
-                        <td className="py-3 font-extrabold text-[#0F4DD2]">{lib.activeStudents}</td>
+                      <tr key={lib.id} className="border-b border-line">
+                        <td className="py-3 pr-4 font-semibold text-ink">{lib.libraryName}</td>
+                        <td className="py-3 pr-4 text-ink-soft">{lib.ownerName}</td>
+                        <td className="py-3 pr-4 text-ink-soft">{lib.city}</td>
+                        <td className="tabular py-3 pr-4 font-medium text-ink">{lib.totalSeats}</td>
+                        <td className="tabular py-3 font-semibold text-brand-700">
+                          {lib.activeStudents}
+                        </td>
                       </tr>
                     ))
                   )}

@@ -1,19 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, CheckCircle2, Clock, GraduationCap, QrCode, Sparkles } from "lucide-react";
+import {
+  BellRing,
+  Building2,
+  CheckCircle2,
+  Clock,
+  GraduationCap,
+  QrCode,
+  Sparkles,
+} from "lucide-react";
 
 type PreviewMode = "owner" | "student";
 
 const DEMO_DESKS = [
-  { id: "A-01", status: "occupied", student: "Aarav K.", shift: "Full Day" },
-  { id: "A-02", status: "occupied", student: "Priya S.", shift: "Morning" },
-  { id: "A-03", status: "available", student: "Open Desk", shift: "All Shifts" },
-  { id: "A-04", status: "due", student: "Rohit V.", shift: "Due in 2d" },
-  { id: "A-05", status: "occupied", student: "Sneha M.", shift: "Full Day" },
-  { id: "A-06", status: "available", student: "Open Desk", shift: "Evening" },
-  { id: "B-01", status: "occupied", student: "Vikash R.", shift: "24x7 Slot" },
-  { id: "B-02", status: "due", student: "Ananya P.", shift: "Due Today" },
+  { id: "A1", status: "occupied", student: "Aarav Sharma", shift: "Monthly Full Day" },
+  { id: "A2", status: "occupied", student: "Priya Singh", shift: "Morning Shift" },
+  { id: "A3", status: "available", student: "Open Desk", shift: "All Shifts" },
+  { id: "A4", status: "due", student: "Rohit Verma", shift: "Due in 2 days" },
+  { id: "A5", status: "occupied", student: "Sneha Mishra", shift: "Full Day AC" },
+  { id: "A6", status: "occupied", student: "Karan Yadav", shift: "24×7 Slot" },
+  { id: "A7", status: "available", student: "Open Desk", shift: "Evening Shift" },
+  { id: "A8", status: "occupied", student: "Neha Gupta", shift: "Full Day" },
+  { id: "B1", status: "occupied", student: "Vikash Roy", shift: "24×7 Slot" },
+  { id: "B2", status: "due", student: "Ananya Patel", shift: "Due in 4 days" },
+  { id: "B3", status: "occupied", student: "Diya Tiwari", shift: "Morning Shift" },
+  { id: "B4", status: "available", student: "Open Desk", shift: "All Shifts" },
+  { id: "B5", status: "occupied", student: "Manish Kumar", shift: "Full Day" },
+  { id: "B6", status: "occupied", student: "Pooja Jha", shift: "Evening Shift" },
+  { id: "B7", status: "available", student: "Open Desk", shift: "Morning Shift" },
+  { id: "B8", status: "occupied", student: "Aman Sinha", shift: "Full Day AC" },
 ];
 
 export function HeroPreview() {
@@ -21,163 +37,240 @@ export function HeroPreview() {
   const [selectedDesk, setSelectedDesk] = useState(DEMO_DESKS[0]);
 
   return (
-    <div className="rounded-[28px] border border-white/15 bg-[#0F172A]/90 p-5 shadow-2xl shadow-black/40 backdrop-blur">
-      {/* Mode switcher matching Jodo roles */}
+    <div className="relative">
+      {/* Subtle BookMyDesk-style ambient glow */}
       <div
-        role="tablist"
-        aria-label="Preview application experience"
-        className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white/8 p-1.5"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "owner"}
-          onClick={() => setMode("owner")}
-          className={`flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-extrabold transition-all sm:text-sm ${
-            mode === "owner"
-              ? "bg-[#0F4DD2] text-white shadow-md shadow-[#0F4DD2]/30"
-              : "text-slate-300 hover:text-white"
-          }`}
-        >
-          <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Owner Console</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === "student"}
-          onClick={() => setMode("student")}
-          className={`flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-extrabold transition-all sm:text-sm ${
-            mode === "student"
-              ? "bg-[#26B891] text-[#090D16] shadow-md shadow-[#26B891]/25"
-              : "text-slate-300 hover:text-white"
-          }`}
-        >
-          <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Student App Pass</span>
-        </button>
-      </div>
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-4 rounded-3xl bg-linear-to-br from-brand-200/50 via-transparent to-ai-200/40 blur-2xl"
+      />
 
-      {mode === "owner" ? (
-        <div className="mt-5 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <p className="text-[11px] font-bold tracking-wider text-[#26B891] uppercase">
-                Live Desk Floor Map
-              </p>
-              <p className="text-base font-extrabold text-white">Saraswati Study Hub · Hall A</p>
-            </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-slate-200">
-              <QrCode className="h-3.5 w-3.5 text-[#26B891]" aria-hidden="true" />
-              Standee Active
+      <div className="relative rounded-2xl border border-line bg-surface p-4 shadow-sheet sm:p-5">
+        {/* Card header & mode switcher */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="font-display flex h-9 w-9 items-center justify-center rounded-xl bg-brand-700 text-sm font-bold text-white">
+              SL
             </span>
+            <div>
+              <p className="text-sm font-semibold text-ink">Saraswati Study Hub</p>
+              <p className="text-xs text-muted">Hall A · Boring Road · Today</p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
-            {DEMO_DESKS.map((desk) => {
-              const isSelected = selectedDesk.id === desk.id;
-              const tone =
-                desk.status === "occupied"
-                  ? "border-[#0F4DD2]/60 bg-[#0F4DD2]/20 text-blue-100"
-                  : desk.status === "due"
-                    ? "border-amber-400/60 bg-amber-500/20 text-amber-100"
-                    : "border-[#26B891]/60 bg-[#26B891]/20 text-emerald-100";
-              return (
-                <button
-                  key={desk.id}
-                  type="button"
-                  onClick={() => setSelectedDesk(desk)}
-                  className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl border p-2 text-center transition-transform hover:-translate-y-0.5 ${tone} ${
-                    isSelected ? "ring-2 ring-white ring-offset-2 ring-offset-[#0F172A]" : ""
+          <div
+            role="tablist"
+            aria-label="Preview application experience"
+            className="inline-grid grid-cols-2 gap-0.5 rounded-lg border border-line bg-surface-2 p-0.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "owner"}
+              onClick={() => setMode("owner")}
+              className={`inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-all ${
+                mode === "owner"
+                  ? "bg-surface text-ink shadow-xs"
+                  : "text-muted hover:text-ink"
+              }`}
+            >
+              <Building2 className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+              <span>Owner</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "student"}
+              onClick={() => setMode("student")}
+              className={`inline-flex min-h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-all ${
+                mode === "student"
+                  ? "bg-surface text-ink shadow-xs"
+                  : "text-muted hover:text-ink"
+              }`}
+            >
+              <GraduationCap className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+              <span>Student Pass</span>
+            </button>
+          </div>
+        </div>
+
+        {mode === "owner" ? (
+          <div className="mt-4 space-y-3.5">
+            {/* 3 KPI tiles */}
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="rounded-xl bg-surface-2/75 px-3 py-2.5">
+                <p className="text-[11px] font-medium text-muted">Seats filled</p>
+                <p className="font-display tabular mt-0.5 text-lg font-bold text-ink">
+                  12<span className="text-xs font-medium text-muted">/16</span>
+                </p>
+              </div>
+              <div className="rounded-xl bg-surface-2/75 px-3 py-2.5">
+                <p className="text-[11px] font-medium text-muted">Renewals</p>
+                <p className="font-display tabular mt-0.5 text-lg font-bold text-ink">
+                  2 <span className="text-xs font-medium text-warning-700">due</span>
+                </p>
+              </div>
+              <div className="rounded-xl bg-surface-2/75 px-3 py-2.5">
+                <p className="text-[11px] font-medium text-muted">Collected</p>
+                <p className="font-display tabular mt-0.5 text-lg font-bold text-brand-700">
+                  ₹68,400
+                </p>
+              </div>
+            </div>
+
+            {/* Interactive Seat Map */}
+            <div className="rounded-xl border border-line bg-surface p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-ink">Live Desk Floor Map</p>
+                <span className="inline-flex items-center gap-1 rounded-full border border-brand-200 bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-800">
+                  <QrCode className="h-3 w-3 text-brand-700" aria-hidden="true" />
+                  Standee QR Active
+                </span>
+              </div>
+
+              <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-8">
+                {DEMO_DESKS.map((desk) => {
+                  const isSelected = selectedDesk.id === desk.id;
+                  const tone =
+                    desk.status === "occupied"
+                      ? "border-brand-700 bg-brand-700 text-white hover:bg-brand-800"
+                      : desk.status === "due"
+                        ? "border-warning-300 bg-warning-50 text-warning-800 hover:bg-warning-100"
+                        : "border-line-strong bg-surface text-ink hover:bg-surface-2";
+                  return (
+                    <button
+                      key={desk.id}
+                      type="button"
+                      onClick={() => setSelectedDesk(desk)}
+                      aria-label={`Desk ${desk.id}, ${desk.status}, ${desk.student}`}
+                      className={`flex min-h-8 items-center justify-center rounded-md border text-[11px] font-semibold transition-colors ${tone} ${
+                        isSelected ? "ring-2 ring-brand-500 ring-offset-2 ring-offset-surface" : ""
+                      }`}
+                    >
+                      {desk.id}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] font-medium text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-brand-700" aria-hidden="true" />
+                  Occupied
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="h-2.5 w-2.5 rounded-full border border-line-strong bg-surface"
+                    aria-hidden="true"
+                  />
+                  Available
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span
+                    className="h-2.5 w-2.5 rounded-full border border-warning-300 bg-warning-200"
+                    aria-hidden="true"
+                  />
+                  Renewal due
+                </span>
+              </div>
+            </div>
+
+            {/* Selected desk + renewals footer list */}
+            <div className="divide-y divide-line rounded-xl border border-line bg-surface">
+              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">
+                    {selectedDesk.id}
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold text-ink">
+                      Desk {selectedDesk.id} · {selectedDesk.student}
+                    </p>
+                    <p className="text-[11px] text-muted">{selectedDesk.shift}</p>
+                  </div>
+                </div>
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                    selectedDesk.status === "due"
+                      ? "border-warning-200 bg-warning-50 text-warning-800"
+                      : selectedDesk.status === "available"
+                        ? "border-line bg-surface-2 text-ink-soft"
+                        : "border-brand-200 bg-brand-50 text-brand-800"
                   }`}
                 >
-                  <span className="text-xs font-extrabold">{desk.id}</span>
-                  <span className="mt-0.5 text-[10px] font-semibold opacity-85">
-                    {desk.status === "available"
-                      ? "Free"
-                      : desk.status === "due"
-                        ? "Due"
-                        : "Busy"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
-            <div>
-              <p className="text-xs font-extrabold text-white">
-                Desk {selectedDesk.id} · {selectedDesk.student}
-              </p>
-              <p className="text-[11px] text-slate-300">Shift: {selectedDesk.shift}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-sm font-extrabold text-[#26B891]">₹68,400</p>
-              <p className="text-[10px] font-semibold text-slate-400">This month collected</p>
+                  {selectedDesk.status === "due"
+                    ? "Renewal Due"
+                    : selectedDesk.status === "available"
+                      ? "Open Seat"
+                      : "Active"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+                <div className="flex items-center gap-2 text-xs text-ink-soft">
+                  <BellRing className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+                  <span>Auto push alerts queued for 2 expiring passes</span>
+                </div>
+                <span className="text-[11px] font-semibold text-brand-700">FCM Ready</span>
+              </div>
             </div>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-300">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#26B891]" aria-hidden="true" />
-              Available
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#0F4DD2]" aria-hidden="true" />
-              Occupied
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
-              Renewal Due Alert
-            </span>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-[11px] font-bold tracking-wider text-[#26B891] uppercase">
-                Student Digital Pass
-              </p>
-              <p className="text-base font-extrabold text-white">Aarav Kumar · UPSC Aspirant</p>
-            </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#26B891]/20 px-2.5 py-1 text-[11px] font-bold text-[#26B891]">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Checked In
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0F4DD2] to-[#0A3EB2] p-4 text-white">
+        ) : (
+          <div className="mt-4 space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-semibold text-blue-100">Assigned Study Desk</p>
-                <p className="mt-0.5 text-2xl font-black tracking-tight">Desk #B-14</p>
-                <p className="mt-1 text-xs text-blue-100">Full-Day AC Zone · Valid till 28 Dec</p>
+                <p className="text-[11px] font-semibold tracking-wide text-brand-700 uppercase">
+                  Student Digital Pass
+                </p>
+                <p className="text-sm font-semibold text-ink">Aarav Kumar · UPSC Aspirant</p>
               </div>
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#090D16] shadow-lg">
-                <QrCode className="h-10 w-10" aria-hidden="true" />
-              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-success-200 bg-success-50 px-2.5 py-0.5 text-[11px] font-semibold text-success-700">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Checked In
+              </span>
             </div>
-          </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-300">
-                <Clock className="h-3.5 w-3.5 text-[#26B891]" aria-hidden="true" />
-                <span>Today Focus</span>
+            <div className="rounded-xl border border-brand-200 bg-brand-50/70 p-4">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-medium text-brand-800">Assigned Study Desk</p>
+                  <p className="font-display tabular mt-0.5 text-2xl font-bold text-ink">
+                    Desk #B-14
+                  </p>
+                  <p className="mt-1 text-xs text-ink-soft">
+                    Full-Day AC Zone · Valid till 28 Dec
+                  </p>
+                </div>
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-brand-200 bg-surface text-brand-700 shadow-xs">
+                  <QrCode className="h-8 w-8" aria-hidden="true" />
+                </div>
               </div>
-              <p className="mt-1 text-lg font-extrabold text-white">7h 45m</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-300">
-                <Sparkles className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-                <span>Attendance Streak</span>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-line bg-surface-2/60 p-3">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-muted">
+                  <Clock className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+                  <span>Today Focus</span>
+                </div>
+                <p className="font-display tabular mt-1 text-lg font-bold text-ink">7h 45m</p>
               </div>
-              <p className="mt-1 text-lg font-extrabold text-[#26B891]">24 Days</p>
+              <div className="rounded-xl border border-line bg-surface-2/60 p-3">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-muted">
+                  <Sparkles className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+                  <span>Attendance Streak</span>
+                </div>
+                <p className="font-display tabular mt-1 text-lg font-bold text-brand-700">
+                  24 Days
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
+
+      {/* Subtle floating highlight pill matching BookMyDesk aesthetic */}
+      <div className="mt-3 flex justify-end">
+        <p className="text-xs text-muted">Interactive preview with sample data</p>
+      </div>
     </div>
   );
 }
