@@ -78,13 +78,13 @@ export function AdminLoginCard({ onLogin, externalError }: AdminLoginCardProps) 
             Company Command Console
           </p>
           <h1 id="admin-signin-title" className="font-display text-2xl font-bold text-ink">
-            Jodo Admin Sign In
+            JodoLibrary Admin Sign In
           </h1>
         </div>
       </div>
 
       <p className="mb-6 text-sm leading-relaxed text-muted">
-        Sign in with your Jodo Library company admin email and password to view live library owners,
+        Sign in with your JodoLibrary company admin email and password to view live library owners,
         students, revenue collections, and growth analytics.
       </p>
 

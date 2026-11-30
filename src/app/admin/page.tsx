@@ -253,7 +253,7 @@ export default function AdminDashboardPage() {
           .map(escapeCsvCell)
           .join(",")
       );
-      downloadCsv([headers.join(","), ...rows].join("\n"), "jodo-students-directory.csv");
+      downloadCsv([headers.join(","), ...rows].join("\n"), "jodolibrary-students-directory.csv");
       return;
     }
 
@@ -291,7 +291,7 @@ export default function AdminDashboardPage() {
         .map(escapeCsvCell)
         .join(",")
     );
-    downloadCsv([headers.join(","), ...rows].join("\n"), "jodo-library-owners.csv");
+    downloadCsv([headers.join(","), ...rows].join("\n"), "jodolibrary-owners.csv");
   }
 
   function downloadCsv(csvText: string, filename: string) {
@@ -317,7 +317,7 @@ export default function AdminDashboardPage() {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to Jodo Library home
+              Back to JodoLibrary home
             </Link>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
