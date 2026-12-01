@@ -163,6 +163,114 @@ export interface ActionResult {
   active: boolean;
 }
 
+export interface AdminSubscriptionSummary {
+  totalLibraries: number;
+  activePaidCount: number;
+  trialCount: number;
+  freeTierCount: number;
+  pendingOrDueCount: number;
+  expiredCount: number;
+  totalRevenueReceived: number;
+  thisMonthRevenueReceived: number;
+  pendingOrDueRevenue: number;
+  totalPaidTransactions: number;
+  activeCouponsCount: number;
+}
+
+export interface AdminSubscriptionLibraryRow {
+  libraryId: string;
+  ownerUserId: string;
+  libraryName: string;
+  ownerName: string;
+  ownerEmail: string | null;
+  ownerMobile: string | null;
+  city: string;
+  totalPhysicalSeats: number;
+  activeMembers: number;
+  freeLimit: number;
+  paidExtraSeats: number;
+  totalAllowedMembers: number;
+  isUnlimited: boolean;
+  subscriptionStatus: string;
+  planCode: string;
+  planLabel: string;
+  billingCycle: string;
+  monthlyRecurringAmount: number;
+  autoRenew: boolean;
+  couponCode: string | null;
+  totalPaidByOwner: number;
+  pendingOrDueAmount: number;
+  startedAt: string | null;
+  expiresAt: string | null;
+  nextBillingAt: string | null;
+  daysRemaining: number;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface AdminSubscriptionPaymentRow {
+  id: string;
+  libraryId: string;
+  libraryName: string;
+  ownerName: string;
+  ownerMobile: string | null;
+  orderType: string;
+  planCode: string;
+  planLabel: string;
+  seatAddonCount: number;
+  isUnlimited: boolean;
+  durationMonths: number;
+  baseAmount: number;
+  discountAmount: number;
+  finalAmount: number;
+  couponCode: string | null;
+  status: string;
+  paymentMethod: string | null;
+  razorpayOrderId: string | null;
+  razorpaySubscriptionId: string | null;
+  razorpayPaymentId: string | null;
+  failureReason: string | null;
+  paidAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminCouponRow {
+  id: string;
+  code: string;
+  description: string | null;
+  discountType: "PERCENT" | "FLAT";
+  discountValue: number;
+  maxDiscountAmount: number | null;
+  minOrderAmount: number;
+  applicablePlan: string;
+  maxUses: number | null;
+  usedCount: number;
+  validFrom: string | null;
+  validUntil: string | null;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface AdminSubscriptionOverviewResponse {
+  success: boolean;
+  summary: AdminSubscriptionSummary;
+  subscriptions: AdminSubscriptionLibraryRow[];
+  payments: AdminSubscriptionPaymentRow[];
+  coupons: AdminCouponRow[];
+}
+
+export interface CreateCouponPayload {
+  code: string;
+  description?: string;
+  discountType: "PERCENT" | "FLAT";
+  discountValue: number;
+  maxDiscountAmount?: number | null;
+  minOrderAmount?: number | null;
+  applicablePlan?: string;
+  maxUses?: number | null;
+  validUntil?: string | null;
+}
+
 export class ApiError extends Error {
   status: number;
   code?: string;
@@ -331,4 +439,82 @@ export async function updateSuperAdminPassword(
   }
 
   return (await response.json()) as ActionResult;
+}
+
+export async function fetchAdminSubscriptions(
+  token: string,
+  status = "ALL",
+  search = ""
+): Promise<AdminSubscriptionOverviewResponse> {
+  const params = new URLSearchParams({ status });
+  if (search.trim()) params.set("search", search.trim());
+  const response = await fetch(`${API_BASE_URL}/super-admin/subscriptions?${params.toString()}`, {
+    method: "GET",
+    headers: baseHeaders(token),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const err = await parseErrorMessage(response);
+    throw new ApiError(err.message, response.status, err.code);
+  }
+
+  return (await response.json()) as AdminSubscriptionOverviewResponse;
+}
+
+export async function grantAdminFreeTrial(
+  token: string,
+  libraryId: string,
+  months: number,
+  notes?: string
+): Promise<{ success: boolean; message: string }> {
+  const response = await fetch(`${API_BASE_URL}/super-admin/subscriptions/${libraryId}/trial`, {
+    method: "POST",
+    headers: baseHeaders(token),
+    body: JSON.stringify({ months, notes: notes?.trim() || undefined }),
+  });
+
+  if (!response.ok) {
+    const err = await parseErrorMessage(response);
+    throw new ApiError(err.message, response.status, err.code);
+  }
+
+  return (await response.json()) as { success: boolean; message: string };
+}
+
+export async function createAdminCoupon(
+  token: string,
+  payload: CreateCouponPayload
+): Promise<AdminCouponRow> {
+  const response = await fetch(`${API_BASE_URL}/super-admin/coupons`, {
+    method: "POST",
+    headers: baseHeaders(token),
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const err = await parseErrorMessage(response);
+    throw new ApiError(err.message, response.status, err.code);
+  }
+
+  return (await response.json()) as AdminCouponRow;
+}
+
+export async function toggleAdminCoupon(
+  token: string,
+  couponId: string,
+  active: boolean
+): Promise<{ success: boolean; message: string }> {
+  const response = await fetch(`${API_BASE_URL}/super-admin/coupons/${couponId}/status`, {
+    method: "PATCH",
+    headers: baseHeaders(token),
+    body: JSON.stringify({ active }),
+  });
+
+  if (!response.ok) {
+    const err = await parseErrorMessage(response);
+    throw new ApiError(err.message, response.status, err.code);
+  }
+
+  return (await response.json()) as { success: boolean; message: string };
 }

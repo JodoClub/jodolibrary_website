@@ -25,23 +25,30 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { AdminCharts } from "@/components/admin/AdminCharts";
 import { AdminDetailDialog, type DetailDialogTarget } from "@/components/admin/AdminDetailDialog";
 import { AdminLoginCard } from "@/components/admin/AdminLoginCard";
+import { AdminSubscriptionsPanel } from "@/components/admin/AdminSubscriptionsPanel";
 import {
   ApiError,
   clearStoredSession,
+  createAdminCoupon,
+  fetchAdminSubscriptions,
   fetchSuperAdminOverview,
+  grantAdminFreeTrial,
   loadStoredSession,
   loginSuperAdmin,
   logoutSuperAdmin,
   saveStoredSession,
+  toggleAdminCoupon,
   toggleLibraryStatus,
   toggleUserStatus,
   updateSuperAdminPassword,
+  type AdminSubscriptionOverviewResponse,
   type AdminUserInfo,
+  type CreateCouponPayload,
   type LibraryOwnerRow,
   type SuperAdminOverviewResponse,
 } from "@/lib/admin-api";
 
-type AdminTab = "overview" | "libraries" | "students" | "collections";
+type AdminTab = "overview" | "subscriptions" | "libraries" | "students" | "collections";
 
 const formatInr = (value: number | null | undefined) =>
   `Rs ${Math.round(Number(value ?? 0)).toLocaleString("en-IN")}`;
@@ -84,12 +91,37 @@ export default function AdminDashboardPage() {
   const [stuQuery, setStuQuery] = useState("");
   const [stuStatusFilter, setStuStatusFilter] = useState("ALL");
 
+  // Subscriptions & Coupons state
+  const [subData, setSubData] = useState<AdminSubscriptionOverviewResponse | null>(null);
+  const [subLoading, setSubLoading] = useState(false);
+  const [subStatusFilter, setSubStatusFilter] = useState("ALL");
+  const [subSearchQuery, setSubSearchQuery] = useState("");
+
+  const loadSubscriptions = useCallback(async (jwt: string, statusFilter = subStatusFilter, query = subSearchQuery) => {
+    setSubLoading(true);
+    try {
+      const res = await fetchAdminSubscriptions(jwt, statusFilter, query);
+      setSubData(res);
+    } catch (err) {
+      setToastMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to load subscriptions data.",
+      });
+    } finally {
+      setSubLoading(false);
+    }
+  }, [subStatusFilter, subSearchQuery]);
+
   const loadDashboard = useCallback(async (jwt: string) => {
     setLoading(true);
     setFetchError(null);
     try {
-      const overview = await fetchSuperAdminOverview(jwt);
+      const [overview, subs] = await Promise.all([
+        fetchSuperAdminOverview(jwt),
+        fetchAdminSubscriptions(jwt, "ALL", "").catch(() => null),
+      ]);
       setData(overview);
+      if (subs) setSubData(subs);
     } catch (err) {
       if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
         clearStoredSession();
@@ -169,6 +201,48 @@ export default function AdminDashboardPage() {
     const res = await updateSuperAdminPassword(token, currentPassword, newPassword);
     setToastMsg({ type: "ok", text: res.message });
     return res.message;
+  }
+
+  async function handleGrantTrial(libraryId: string, months: number, notes?: string) {
+    if (!token) return;
+    try {
+      const res = await grantAdminFreeTrial(token, libraryId, months, notes);
+      setToastMsg({ type: "ok", text: res.message });
+      await loadSubscriptions(token);
+    } catch (err) {
+      setToastMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to grant free trial.",
+      });
+    }
+  }
+
+  async function handleCreateCoupon(payload: CreateCouponPayload) {
+    if (!token) return;
+    try {
+      const created = await createAdminCoupon(token, payload);
+      setToastMsg({ type: "ok", text: `Coupon ${created.code} created!` });
+      await loadSubscriptions(token);
+    } catch (err) {
+      setToastMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to create coupon.",
+      });
+    }
+  }
+
+  async function handleToggleCoupon(couponId: string, active: boolean) {
+    if (!token) return;
+    try {
+      const res = await toggleAdminCoupon(token, couponId, active);
+      setToastMsg({ type: "ok", text: res.message });
+      await loadSubscriptions(token);
+    } catch (err) {
+      setToastMsg({
+        type: "err",
+        text: err instanceof Error ? err.message : "Failed to update coupon.",
+      });
+    }
   }
 
   const cityOptions = useMemo(() => {
@@ -533,6 +607,10 @@ export default function AdminDashboardPage() {
                     {[
                       { id: "overview" as const, label: "Overview & Analytics" },
                       {
+                        id: "subscriptions" as const,
+                        label: `Subscriptions & Revenue (${subData?.subscriptions.length ?? data.libraries.length})`,
+                      },
+                      {
                         id: "libraries" as const,
                         label: `Library Owners (${data.libraries.length})`,
                       },
@@ -647,6 +725,27 @@ export default function AdminDashboardPage() {
                         </div>
                       </div>
                     </section>
+                  )}
+
+                  {/* Tab 1b: Subscriptions, Trials, Revenue & Coupons */}
+                  {activeTab === "subscriptions" && (
+                    <AdminSubscriptionsPanel
+                      data={subData}
+                      loading={subLoading}
+                      statusFilter={subStatusFilter}
+                      searchQuery={subSearchQuery}
+                      onStatusFilterChange={(next) => {
+                        setSubStatusFilter(next);
+                        if (token) void loadSubscriptions(token, next, subSearchQuery);
+                      }}
+                      onSearchQueryChange={(q) => {
+                        setSubSearchQuery(q);
+                        if (token) void loadSubscriptions(token, subStatusFilter, q);
+                      }}
+                      onGrantTrial={handleGrantTrial}
+                      onCreateCoupon={handleCreateCoupon}
+                      onToggleCoupon={handleToggleCoupon}
+                    />
                   )}
 
                   {/* Tab 2: Library Owners & Hubs */}
